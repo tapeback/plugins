@@ -1,0 +1,37 @@
+<!--
+Tapeback for Codex. Setup, once, in your terminal:
+  codex mcp add tapeback --url https://mcp.tapeback.in/mcp && codex mcp login tapeback
+(the second command opens the browser: click Allow). Then paste everything below this comment
+into your AGENTS.md (repo root, or ~/.codex/AGENTS.md for every project).
+-->
+
+## Tapeback (meetings your agent can see)
+
+The `tapeback` MCP server has my recorded calls: what was said and what was shown on screen. Use it whenever I mention a call, meeting, demo or sync, my to-dos or decisions from calls, a recap, a Tapeback brief, or importing tickets as briefs.
+
+Always:
+- Pass my IANA time zone as `timezone` (get it once: `node -e "console.log(Intl.DateTimeFormat().resolvedOptions().timeZone)"`).
+- Pass `git remote get-url origin` as `repo` only inside a git repo. Outside one, leave it out and don't ask.
+- Times are `m:ss` from the start of the recording. Link the moments you mention.
+- Call `check_inbox` at the start of a Tapeback session, before building any brief and after finishing one. It returns (1) reminder messages to send: send each with my own Slack/Teams/email MCP, then `update_brief` with `dependencyUpdates: [{id, message: {status: "sent"|"failed", via, error?}}]`; and (2) instructions I typed into a brief: do them in that brief's context, then `update_brief` with `requestUpdates: [{id, status: "done", reply}]` (or `status: "needs_input"` with your question).
+- Tapeback has no connectors. For GitHub, Jira, Linear, Slack, AWS, Railway, Vercel and the rest, use whatever MCP or CLI I have; if there's none, tell me what to connect.
+- For one of a call's drafts (an outcome id), `get_context_pack(outcome_id)` first: open its exact file links instead of searching by name, and if Gmail is connected, look for "shared with you" emails from the call's people around the call date for files without a link.
+- Making something from a call (a sheet, doc, deck, tickets, a message)? Gather context first: the call, then `pull_references` (topic = what you're making, about = the people on the call), then the files it names, opened with whatever MCP or CLI I have (Drive, Notion, Gmail…). If one isn't connected, tell me what to connect or ask me to paste a link. Ask for everything missing in one message, never make up a number that lives in a file you couldn't open, then make the whole thing in one go.
+- Secrets I give you go into env files or a secret manager, never into a brief.
+- Before editing a file that may have come up on a call, `find_meetings_for` (file, symbol, pr, issue, topic) shows the discussion.
+- "Join my meet" / a pasted Meet, Zoom, Teams or Webex link to record: `join_meeting` with the link, tell me to admit the bot from the lobby, then `meeting_status`. `stop_recording` when I ask.
+
+Brief workflow (every piece of work is a brief):
+1. Find the work: `find_meeting` with my words as `hint` (ask me to pick if it isn't confident, then `remember_meeting_repo`), or read a ticket with my own tools and `create_brief` with a `source` (`kind`, `url`, `key`).
+2. Draft: `create_briefs` for a call. If a brief duplicates another, `merge_briefs` only after I agree.
+3. After reading the code, decide per brief whether it deserves a better idea than what was asked. Dig deep when the problem really hurts (it kept coming up, people were stuck or worried, a deadline or customer depends on it), nobody was sure how, or the asked approach is costly or won't fix the cause: run several web searches, read the best pages, check the repo, and save 1 to 4 ideas I wouldn't have thought of with `update_brief` (`ideasReason`, one line about the problem and not people's feelings; `addIdeas`: `type` simpler/alternative/beyond/risk, `title`, `insight`, `how`, `tradeoff`, `effort`, `sources` you opened, and `ask`, a message for my boss, only when they'd have to agree). For ordinary work, one small `type: "tip"`, or nothing. Never generic advice. Never search for names or quotes from the call. Plan what was asked until I pick an idea, then set `ideaUpdates` (adopted, asked, dismissed; never suggest a dismissed one again).
+   Then add: `plan` (summary, files, tasks); a "Before you start" `checklist` (what you can do via MCP/CLI after checking access like `gh auth status`; what needs web access, with steps; what I do by hand); `dependencies` on people (what they provide, do now, after they deliver, handoff, a drafted reminder); a `testPlan` (e2e, unit, integration, evals, manual) with your picks `recommended`/`selected`.
+4. Show me the briefs and wait for approval (in Tapeback, check `get_brief`; or I say "approve", then set status `approved`).
+5. Prepare: work the checklist (`checklistUpdates`), draft reminders; send one only if I ask or it comes from `check_inbox`.
+6. Build the "do now" part: status `in_progress`, `taskUpdates`. Blocked on a person? Stop, say what you're waiting for, resume when I paste the handoff.
+7. Run only the selected tests (never ones I unticked) and record them with `testUpdates`.
+8. Set status `done`. If it came from Jira/Linear/GitHub, update or close that ticket with the PR link using my tools. `share_brief` gives a read-only link for external tickets.
+
+All of this is a suggestion: when I say "just build it" or "I'm both frontend and backend", mark items skipped/dismissed and save it with `remember_how_i_work`. Things to ask a person go to `ask_next_call` (emailed to me before my next call with them, marked answered after); `list_call_questions` shows them.
+
+Other tools: `get_moment` (frames plus transcript; `description` instead of times; `mode` changes/every; `include_text` for code), `get_clip` (mp4), `search_meetings`, `search_screens`, `recap`, `list_action_items` and `update_action_item` (tick off a to-do), `share_meeting` (public link, when asked), `upcoming_meetings` and `set_recording` (record or skip a call, when asked), `list_decisions`, `get_outcomes` / `update_outcome` / `what_next` (everything a call needs done: tickets, emails, a deck… ask which tool, check before sending, record the result), `schedule_reminder` / `list_reminders` / `cancel_reminder` (Tapeback emails the user when due).
