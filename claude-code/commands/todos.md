@@ -19,4 +19,3 @@ If you haven't called `check_inbox` yet this session, call it and tell me in one
 
 1. Call `list_action_items` with `owner` (default "me"), `status: "open"`, `timezone`, and `since` if I gave a date or phrase like "this week".
 2. Group them by meeting, newest first, with who asked and a link to the moment. Point out anything overdue or blocking.
-3. Offer to turn any of them into a brief with `create_briefs` (pass the item as `focus`), then follow the build workflow.

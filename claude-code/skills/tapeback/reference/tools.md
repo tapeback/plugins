@@ -14,7 +14,7 @@ Short names: match any loaded tool ending in them (`mcp__plugin_tapeback_tapebac
 
 ## Collections
 
-Groups Tapeback sorts calls into, by the sort of call (Feedback, Demos & sales, Hiring) or by project, company or person (Helix, Acme).
+Groups Tapeback sorts calls into, by the sort of call (Feedback, Demos & sales, Hiring) or by project, company or person (Helix, Halden).
 
 | Tool | Arguments | Use it for |
 | --- | --- | --- |
@@ -80,6 +80,9 @@ Statuses: `draft` -> `approved` -> `in_progress` -> `done`. Set `approved` only 
 
 | Tool | Arguments | Use it for |
 | --- | --- | --- |
+| `find_work_names` | `meeting_id`, `work` (one line each) | What people call each piece of work, and what a good one holds |
+| `put_on_shelf` | `meeting_id`, `items`, `repo?` | Work from a call, of any kind, written by you, as cards to approve |
+| `update_shelf` | `id`, what changes, `approved?`, `moved_to?` | Changes one, or says where it went |
 | `create_briefs` | `meeting_id`, `repo?`, `from?`, `to?`, `kind` (`feature`, `bug`, `any`), `focus?` | Draft briefs from a call |
 | `create_brief` | `title`, `kind`, `problem`, `requirements?`, `source?` (left out: the user's own words; `kind`: call, jira, linear, github, slack, doc, manual, other; `url?`, `key?`), `repo?`, `meeting_id?` | A brief from anywhere (a Jira issue read through the user's own Jira MCP, a Slack thread, a doc). Tapeback attaches related call moments |
 | `get_brief` | `brief_id` | Latest version with the user's edits, approval, frames, clips. Re-read before acting |
@@ -153,7 +156,7 @@ Skill results include evidence from the user's calls plus notes on how that kind
 | `coach_call` | `meeting_id` | "How did the investor call go honestly", "did I mess up the demo", "am I talking too much". The call's purpose, promises, questions and talk time, plus moments from other calls about the same things |
 | `rehearse` | `goal`, `who?` (up to 4 names), `meeting_id?`, `panel?` | Practise a hard conversation ("pretend you're Theo and ask me hard questions") or pressure-test an idea. You play the real people from their own words on the user's calls, then give one round of feedback. `panel: true` adds four made-up sceptics (always on when there's nobody to play) |
 | `brainstorm` | `topic`, `meeting_id?`, `stance?` (`facilitator` default, `partner`, `ideate`), `techniques_used?`, `category?` (`structured`, `creative`, `deep`, `constraint`, `collaborative`, `wild`, `absurdist`, `biomimetic`, `cultural`, `quantum`, `speculative_future`, `theatrical`, `introspective_delight`) | Think something through, get ideas, or build on their answer to your curious question. Returns what their calls say and one technique to use now. Call again when the topic branches or ideas slow down, with `techniques_used` so the next one differs. `partner` when they say "trade ideas with me", `ideate` for "give me ideas"; `category` only if they ask for a kind of thinking ("go wilder") |
-| `prep_next_call` | `who_or_what?` (a name, company or call title; empty = the next call) | "Prep me for Acme tomorrow", "anything I owe Priya". The upcoming call, past calls about it, open promises and questions saved for it |
+| `prep_next_call` | `who_or_what?` (a name, company or call title; empty = the next call) | "Prep me for Halden tomorrow", "anything I owe Priya". The upcoming call, past calls about it, open promises and questions saved for it |
 | `draft_follow_up` | `meeting_id`, `to?` | A follow-up, thank-you or recap right after a call, checked against other calls and in their voice. Show the draft and wait for their yes; for a quiet conversation use `draft_document` with `follow-up` |
 | `what_can_you_do` | none | "What can you do with my calls": a tour from their real calls with a few specific suggestions |
 
@@ -161,10 +164,10 @@ Skill results include evidence from the user's calls plus notes on how that kind
 
 | Tool | Arguments | Use it for |
 | --- | --- | --- |
-| `where_it_stands` | `who` (person or company) | "Where are we with Acme", "did Rohan ever get back to me". Every call with them, last contact, last agreed next step, what's open both ways with missed dates, what has stalled |
+| `where_it_stands` | `who` (person or company) | "Where are we with Halden", "did Rohan ever get back to me". Every call with them, last contact, last agreed next step, what's open both ways with missed dates, what has stalled |
 | `objections` | `who?` (person or company), `topic?` | "What objections do I keep getting", "what do investors always ask". Pushback others raised, grouped so repeats can be counted, with what the user answered |
 | `customer_patterns` | `topic?` (empty = the overall pattern), `meeting_ids?` (up to 30) | "What are customers saying about onboarding", "how many asked for SSO". Evidence call by call plus the calls where it never came up, so you can say "4 of 9" |
-| `fact_check` | `claim` (a plain statement with names, numbers and dates) | "Is it true I told Acme March", "check this before I send it". Everything the calls say about it, newest first, reversed decisions included |
+| `fact_check` | `claim` (a plain statement with names, numbers and dates) | "Is it true I told Halden March", "check this before I send it". Everything the calls say about it, newest first, reversed decisions included |
 | `check_in` | none | The weekly check-in: last time's assignment and whether its date passed, then what moved since (calls, to-dos done, new and late, who went quiet, decisions due for review, open work, reminders). Just today's to-dos: `what_next` or `list_action_items` |
 | `save_check_in` | `notes`, `assignment?`, `due_at?` (`YYYY-MM-DD` = end of that day, or `YYYY-MM-DD HH:mm`), `previous_done?`, `timezone?` | Writes. Only once the user agrees with your read: saves it and one real-world assignment with a date, so the next `check_in` starts there. A past `due_at` is refused |
 

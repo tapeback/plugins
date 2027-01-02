@@ -50,7 +50,7 @@ Built without a brief? Test it as in step 8 below, then log it in the call's not
 1. **Find the work.**
    - From a call: `find_meeting` with the user's words as `hint`, plus `timezone` and `repo`. If it isn't confident, show the candidates, let the user pick, then `remember_meeting_repo`.
    - From anywhere else: read the ticket, doc or thread with the user's own MCP or CLI (Jira, Linear, `gh`, Slack...), then `create_brief` with a `source` (`kind`, `url`, `key`). Tapeback attaches related call moments itself.
-2. **Draft briefs.** From a call: `create_briefs` (`repo`, and `from`, `to`, `kind`, `focus` when the user named a part). If a new brief duplicates an existing one, show both and `merge_briefs` only after the user agrees.
+2. **Write briefs.** From a call: read it and its screens, then `find_work_names` and `put_on_shelf` (`repo`, and `done_when` for each). If a new brief duplicates an existing one, show both and `merge_briefs` only after the user agrees.
 3. **Decide whether this brief deserves a better idea.** After reading the code and before planning. If the call shows the problem really hurts (it kept coming up, people were stuck or worried, a deadline or customer depends on it), nobody was sure how, or the asked approach is costly or won't fix the cause: research the web, check the repo, and save 1 to 4 ideas (`ideasReason`, `addIdeas`). For ordinary work, one small `tip`, or nothing. The user decides; plan what was asked until they pick one. Read [reference/ideas.md](reference/ideas.md) before writing any.
 4. **Add your part** with `update_brief`:
    - `plan`: summary, files, tasks.
@@ -92,11 +92,11 @@ Text typed into the brief view inside Claude Code arrives as a normal chat messa
 | "recap this week" | `recap` (no scope given: call it without one and offer the options) |
 | "my to-dos" | `list_action_items` (owner "me") |
 | "what links did I show", "the site from the demo" | `list_links` (with `query` to narrow) |
-| "do everything from my call", "what do I need to do after the Acme call" | `get_outcomes`, then one outcome at a time (see `/tapeback:do`) |
+| "do everything from my call", "what do I need to do after the Halden call" | read the call, `find_work_names`, `put_on_shelf`, then their yes (see `/tapeback:do`) |
 | "I sent the deck, tick that off" | `update_action_item` with the item's `meeting_id` and `item_id` |
 | "share yesterday's call with Priya" | `share_meeting` (ask about expiry), give them the link |
 | "don't record my 3pm" | `upcoming_meetings`, then `set_recording` with `skip` |
-| "remind me Friday to check if Acme signed" | `schedule_reminder` (turn "Friday" into a date and time in their zone) |
+| "remind me Friday to check if Halden signed" | `schedule_reminder` (turn "Friday" into a date and time in their zone) |
 | "what did we decide about billing" | `list_decisions` (`include_superseded` only for history) |
 | "ask Ravi about the response shape next time" | `ask_next_call` with `person: "Ravi"` |
 | "is there a better way to do this?", "any ideas?", "let's talk about that idea" | [reference/ideas.md](reference/ideas.md): research it, save with `addIdeas`, or discuss the one they named |
